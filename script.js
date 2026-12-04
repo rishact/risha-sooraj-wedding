@@ -7,6 +7,7 @@ const wedding = {
   venue: "Municipal City Hall",
   address: "Thalassery, Kerala",
   mapLink: "https://maps.app.goo.gl/f1vQrpvfomSSjxYh6",
+  brideBrother: "Hrithik Raveendran",
   durationMinutes: 30
 };
 
@@ -19,6 +20,7 @@ document.getElementById("hero-bride").textContent = wedding.bride;
 document.getElementById("hero-groom").textContent = wedding.groom;
 document.getElementById("hero-date").innerHTML = `${formattedDate.toUpperCase().replace(",", "")} <i>·</i> THALASSERY`;
 document.getElementById("event-date").textContent = formattedDate;
+document.getElementById("bride-brother").textContent = wedding.brideBrother;
 
 const toCalendarUtc = value => value.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 const calendarStart = toCalendarUtc(eventDate);

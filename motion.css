@@ -1,0 +1,54 @@
+/* Restrained motion: let the invitation breathe without distracting from the details. */
+.hero-content { animation: none; }
+.hero-content > * { animation: invite-arrive .8s cubic-bezier(.2,.7,.2,1) both; }
+.hero-content > :nth-child(1) { animation-delay: .08s; }
+.hero-content > :nth-child(2) { animation-delay: .16s; }
+.hero-content > :nth-child(3) { animation-delay: .25s; }
+.hero-content > :nth-child(4) { animation-delay: .36s; }
+.hero-content > :nth-child(5) { animation-delay: .5s; }
+.hero-content > :nth-child(6) { animation-delay: .59s; }
+.hero-content > :nth-child(7) { animation-delay: .69s; }
+
+.hero-border { animation: border-appear 1.4s ease-out both; }
+.hero-texture { animation: texture-drift 28s ease-in-out infinite alternate; }
+.hero:before { animation: halo-breathe 16s ease-in-out infinite; transform-origin: center; }
+.hero-ornament .rosette-mark, .closing-rosette { animation: rosette-turn 36s linear infinite; }
+.art-flower { transform-origin: center; animation: flower-turn 48s linear infinite; }
+.venue-sun { animation: sun-breathe 9s ease-in-out infinite alternate; }
+.scroll-cue i { animation: cue-bob 1.8s ease-in-out infinite; }
+
+.main-nav a { position: relative; }
+.main-nav a:after { content: ""; position: absolute; height: 1px; left: 0; right: 100%; bottom: 7px; background: #d1b9bc; transition: right .25s ease; }
+.main-nav a:hover:after, .main-nav a:focus-visible:after { right: 0; }
+.menu-toggle span { transition: transform .25s ease, opacity .2s ease; transform-origin: center; }
+.menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+.event-card, .family-card, .timeline, .venue-art { transition: transform .35s ease, box-shadow .35s ease; }
+.map-button, .text-link, .site-footer a { transition: color .22s ease, background-color .22s ease, border-color .22s ease, transform .22s ease; }
+.map-button:hover, .text-link:hover { transform: translateY(-2px); }
+.site-footer a:hover { color: #fff; }
+
+.js-enabled .event-card.in-view { transition-delay: .06s; }
+.js-enabled .family-card.in-view { transition-delay: .1s; }
+.js-enabled .timeline.in-view { transition-delay: .06s; }
+
+@keyframes invite-arrive { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes border-appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes texture-drift { from { background-position: 0 0, 0 0, 50% 100%; } to { background-position: 14px -10px, -12px 15px, 50% 100%; } }
+@keyframes halo-breathe { 0%, 100% { scale: 1; opacity: .75; } 50% { scale: 1.035; opacity: 1; } }
+@keyframes rosette-turn { to { rotate: 360deg; } }
+@keyframes flower-turn { to { rotate: 360deg; } }
+@keyframes sun-breathe { from { opacity: .7; scale: .98; } to { opacity: 1; scale: 1.02; } }
+@keyframes cue-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+@media (hover: hover) and (pointer: fine) {
+  .event-card:hover { transform: translateY(-3px); box-shadow: 0 28px 70px rgba(35,56,45,.1); }
+  .family-card:hover { transform: translateY(-3px); box-shadow: 0 20px 48px rgba(63,53,58,.09); }
+  .timeline:hover { transform: translateY(-2px); }
+  .venue-art:hover { transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  .hero:before, .art-flower, .venue-sun { animation: none !important; }
+}
