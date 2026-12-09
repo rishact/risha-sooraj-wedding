@@ -1,0 +1,42 @@
+.venue-photo {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 8px;
+  background: #fffdfa;
+  border: 1px solid #d9cbb8;
+  box-shadow: 0 22px 58px rgba(43, 49, 61, .14);
+}
+.venue-photo::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 13px 13px 53px;
+  border: 1px solid rgba(255, 253, 250, .64);
+  pointer-events: none;
+}
+.venue-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.5;
+  object-fit: cover;
+  object-position: center 54%;
+}
+.venue-photo figcaption {
+  min-height: 48px;
+  padding: 14px 8px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #687180;
+  font: 600 8px/1.4 var(--sans);
+  letter-spacing: .15em;
+}
+.venue-photo figcaption span:last-child { color: #9b7b83; text-align: right; }
+@media (max-width: 760px) {
+  .venue-photo { width: min(100%, 540px); }
+  .venue-photo::before { inset: 13px 13px 53px; }
+  .venue-photo figcaption { font-size: 7px; letter-spacing: .12em; }
+}
