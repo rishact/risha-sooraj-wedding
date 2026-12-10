@@ -130,3 +130,22 @@ body { background: var(--ivory); color: #343943; }
   .hero-invitation + .hero-date { font-size: 6px; letter-spacing: .11em; }
   .countdown { gap: 7px; }
 }
+@media(max-width:760px) {
+  .hero-invitation { width: min(100%,340px); margin: 12px auto 0; padding: 0 8px; line-height: 1.5; text-align: center; }
+  .hero-invitation + .hero-date { width: 100%; margin: 17px auto 21px; padding: 0 4px; text-align: center; white-space: nowrap; letter-spacing: .1em; }
+  .hero-date i { display: inline-block; margin: 0 clamp(5px,1.8vw,9px); }
+  .hero-family { width: 100%; margin-top: 2px; }
+  .hero-family-line { width: 100%; display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; column-gap: clamp(7px,2.5vw,12px); white-space: normal; }
+  .hero-family-line span:first-child { text-align: right; }
+  .hero-family-line span:last-child { text-align: left; }
+  .hero-family-line span { font-size: clamp(7px,2.2vw,8.5px); line-height: 1.5; }
+  .hero-family-line i { font-size: 6px; }
+  .countdown { width: min(100%,430px); justify-content: space-between; gap: 0; margin: 24px auto 0; }
+  .countdown>div { min-width: 0; flex: 1; text-align: center; }
+  .countdown>i { flex: 0 0 4px; margin: 0 clamp(3px,1.4vw,7px); }
+}
+@media(max-width:390px) {
+  .hero-invitation { width: min(100%,320px); font-size: 13px; }
+  .hero-invitation + .hero-date { font-size: 6.5px; letter-spacing: .08em; }
+  .hero-date i { margin: 0 5px; }
+}
