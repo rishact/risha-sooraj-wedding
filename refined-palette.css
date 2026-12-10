@@ -13,7 +13,7 @@ body { background: var(--ivory); color: #343943; }
 .main-nav { background: #26394f; border-color: rgba(211,176,107,.35); }
 .menu-toggle { border-color: rgba(215,198,158,.45); }
 .brand-mark span { color: #ceb77f; }
-.hero { background-color: #202f42; background-image: linear-gradient(180deg,rgba(20,34,51,.64),rgba(25,40,59,.58) 48%,rgba(20,34,51,.7)),url("hero-wedding.png"); background-position: center,center 48%; background-size: cover; background-repeat: no-repeat; }
+.hero { background-color: #202f42; background-image: linear-gradient(180deg,rgba(20,34,51,.74),rgba(25,40,59,.7) 48%,rgba(20,34,51,.8)),url("hero-wedding.png"); background-position: center,center 48%; background-size: cover; background-repeat: no-repeat; }
 .hero-texture { background-image: radial-gradient(circle at 10% 20%,rgba(239,218,169,.2) 0 1px,transparent 1.8px),radial-gradient(circle at 83% 69%,rgba(239,218,169,.14) 0 1px,transparent 1.8px),radial-gradient(ellipse at 50% 100%,rgba(193,166,105,.11),transparent 44%); }
 .hero-border { border-color: rgba(215,198,158,.4); }
 .hero-border:before { border-color: rgba(215,198,158,.16); }
@@ -24,6 +24,9 @@ body { background: var(--ivory); color: #343943; }
 .hero-ornament i { background: linear-gradient(90deg,transparent,#d7c18d); }
 .hero h1:focus { outline: none; }
 .hero h1 { color: #d9c486; font-style: italic; }
+.hero-content { text-shadow: 0 2px 12px rgba(0,0,0,.72); }
+.hero h1 { text-shadow: 0 3px 18px rgba(0,0,0,.56); }
+.hero-invitation,.hero-date,.hero-family-line span,.overline { color: #f4efe3; }
 .hero-invitation { margin: 19px 0 0; color: rgba(245,242,234,.84); font: italic 500 clamp(14px,1.35vw,18px)/1.4 var(--serif); letter-spacing: .015em; text-align: center; }
 .hero-invitation + .hero-date { margin-top: 18px; }
 .countdown>i { background: rgba(215,198,158,.34); }
