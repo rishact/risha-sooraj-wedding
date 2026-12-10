@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#25364a">
+  <meta name="theme-color" content="#24364a">
   <meta name="description" content="Join us as we celebrate the wedding of Risha and Sooraj in Thalassery, Kerala.">
   <title>Risha &amp; Sooraj — Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,8 +16,21 @@
   <link rel="stylesheet" href="motion.css">
   <link rel="stylesheet" href="venue-photo.css">
   <link rel="stylesheet" href="muhurtham-photo.css">
+  <link rel="stylesheet" href="opening-cover.css">
 </head>
 <body>
+  <div class="invitation-gate" id="invitation-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-content">
+      <h1 id="gate-title" class="gate-title">Risha and Sooraj’s wedding invitation</h1>
+      <button class="cover-seal" id="gate-open" type="button" aria-label="Tap the seal to open the wedding invitation"><span>R <i>·</i> S</span></button>
+      <p class="gate-hint">TAP THE SEAL TO OPEN</p>
+    </div>
+  </div>
+  <audio id="wedding-music" src="wedding-music.mp3" preload="metadata"></audio>
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="Mute wedding music" aria-pressed="false" title="Mute wedding music" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="music-wave" d="M16 9a5 5 0 010 6m2-9a9 9 0 010 12"/><path class="music-slash" d="m16 9 5 6m0-6-5 6"/></svg>
+  </button>
+  <noscript><style>.invitation-gate{display:none!important}</style></noscript>
   <a class="skip-link" href="#ceremony">Skip to invitation details</a>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Risha and Sooraj, home"><span class="brand-mark">R<span>·</span>S</span><span class="brand-date">24 DECEMBER 2026</span></a>
@@ -35,7 +48,7 @@
         <p class="overline">WITH THE BLESSINGS OF THE ALMIGHTY</p>
         <p class="overline second-line">AND THE LOVE OF OUR FAMILIES</p>
         <div class="hero-ornament" aria-hidden="true"><i></i><b class="rosette-mark"></b><i></i></div>
-        <h1><span id="hero-bride">Risha</span><em>&amp;</em><span id="hero-groom">Sooraj</span></h1>
+        <h1 tabindex="-1"><span id="hero-bride">Risha</span><em>&amp;</em><span id="hero-groom">Sooraj</span></h1>
         <p class="hero-date" id="hero-date">THURSDAY <i>·</i> 24 DECEMBER 2026</p>
         <div class="hero-family"><span>BELOVED DAUGHTER OF</span><b>Raveendran &amp; Sasikala</b></div>
         <div class="countdown" aria-label="Countdown to the wedding">

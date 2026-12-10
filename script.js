@@ -1,4 +1,5 @@
 document.documentElement.classList.add("js-enabled");
+document.body.classList.add("invitation-locked");
 
 const wedding = {
   bride: "Risha",
@@ -66,6 +67,77 @@ navigation.addEventListener("click", event => {
     toggle.setAttribute("aria-label", "Open navigation");
   }
 });
+
+const invitationGate = document.getElementById("invitation-gate");
+const gateOpenButton = document.getElementById("gate-open");
+const weddingMusic = document.getElementById("wedding-music");
+const musicToggle = document.getElementById("music-toggle");
+const pageRegions = [document.querySelector(".skip-link"), document.querySelector(".site-header"), document.querySelector("main"), document.querySelector(".site-footer")];
+pageRegions.forEach(region => { region.inert = true; region.setAttribute("aria-hidden", "true"); });
+gateOpenButton.focus({ preventScroll: true });
+let invitationIsOpening = false;
+function updateMusicToggle() {
+  const muted = weddingMusic.muted;
+  musicToggle.classList.toggle("is-muted", muted);
+  musicToggle.setAttribute("aria-pressed", String(muted));
+  const label = muted ? "Unmute wedding music" : "Mute wedding music";
+  musicToggle.setAttribute("aria-label", label);
+  musicToggle.title = label;
+}
+function requestMusicPlayback() {
+  weddingMusic.play().then(() => {
+    delete musicToggle.dataset.needsPlay;
+    updateMusicToggle();
+  }).catch(() => {
+    musicToggle.dataset.needsPlay = "true";
+    musicToggle.setAttribute("aria-label", "Play wedding music");
+    musicToggle.title = "Play wedding music";
+  });
+}
+function startWeddingMusic() {
+  musicToggle.hidden = false;
+  if (weddingMusic.readyState >= 1) {
+    weddingMusic.currentTime = 21;
+    requestMusicPlayback();
+  } else {
+    musicToggle.dataset.needsPlay = "true";
+    weddingMusic.addEventListener("loadedmetadata", () => {
+      weddingMusic.currentTime = Math.min(21, Math.max(0, weddingMusic.duration - 0.1));
+      requestMusicPlayback();
+    }, { once: true });
+    weddingMusic.load();
+  }
+}
+musicToggle.addEventListener("click", () => {
+  if (musicToggle.dataset.needsPlay === "true" || weddingMusic.paused || weddingMusic.ended) {
+    if (weddingMusic.readyState >= 1) {
+      if (weddingMusic.ended || weddingMusic.currentTime < 21) weddingMusic.currentTime = 21;
+      requestMusicPlayback();
+    } else {
+      startWeddingMusic();
+    }
+    return;
+  }
+  weddingMusic.muted = !weddingMusic.muted;
+  updateMusicToggle();
+});
+function openInvitation() {
+  if (invitationIsOpening) return;
+  invitationIsOpening = true;
+  gateOpenButton.disabled = true;
+  startWeddingMusic();
+  invitationGate.classList.add("opening");
+  window.setTimeout(() => {
+    invitationGate.hidden = true;
+    invitationGate.setAttribute("aria-hidden", "true");
+    pageRegions.forEach(region => { region.inert = false; region.removeAttribute("aria-hidden"); });
+    document.body.classList.remove("invitation-locked");
+    document.querySelector("#home h1").focus({ preventScroll: true });
+  }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 10 : 1720);
+}
+// Let guests open it with one tap anywhere on the cover or directly on the seal.
+invitationGate.addEventListener("click", openInvitation);
+gateOpenButton.addEventListener("click", openInvitation);
 window.addEventListener("scroll", () => document.querySelector(".site-header").classList.toggle("scrolled", window.scrollY > 20), { passive: true });
 
 if ("IntersectionObserver" in window) {
