@@ -63,6 +63,8 @@ body { background: var(--ivory); color: #343943; }
 .timeline-event p { color: #626870; }
 .timeline-event small { color: #7c7b7d; }
 .venue-section { background: var(--paper); }
+.venue-section { grid-template-columns: 1fr; justify-items: center; }
+.venue-section .venue-content { width: min(100%,680px); padding: 0; text-align: center; }
 .map-button { background: var(--forest); color: var(--paper); }
 .map-button:hover { background: #405872; }
 .venue-art { filter: saturate(.58); }
