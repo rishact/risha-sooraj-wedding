@@ -23,7 +23,8 @@ body { background: var(--ivory); color: #343943; }
 .hero-ornament,.hero h1 em,.hero-family b,.scroll-cue { color: #d7c18d; }
 .hero-ornament i { background: linear-gradient(90deg,transparent,#d7c18d); }
 .hero h1:focus { outline: none; }
-.hero-invitation { margin: 19px 0 0; color: rgba(245,242,234,.84); font: italic 500 clamp(14px,1.35vw,18px)/1.4 var(--serif); letter-spacing: .015em; }
+.hero h1 { color: #d9c486; font-style: italic; }
+.hero-invitation { margin: 19px 0 0; color: rgba(245,242,234,.84); font: italic 500 clamp(14px,1.35vw,18px)/1.4 var(--serif); letter-spacing: .015em; text-align: center; }
 .hero-invitation + .hero-date { margin-top: 18px; }
 .countdown>i { background: rgba(215,198,158,.34); }
 .section h2,.closing h2,.event-info h3,.event-date,.event-venue,.timeline-date b,.timeline-event h3,.venue-name { color: var(--forest); }
@@ -102,17 +103,23 @@ body { background: var(--ivory); color: #343943; }
 .hero-family span { line-height: 1.5; }
 .hero-family b { font-size: 15px; line-height: 1.45; }
 .hero-family b { white-space: nowrap; font-size: clamp(11px,3.8vw,15px); }
+.hero-family { gap: 4px; }
+.hero-family-line { display: flex; justify-content: center; align-items: baseline; gap: 5px; margin: 0; white-space: nowrap; }
+.hero-family-line span { color: rgba(245,242,234,.76); font: 400 clamp(8px,2vw,10px)/1.4 var(--sans); letter-spacing: .025em; }
+.hero-family-line i { color: #d7c18d; font: normal 6px/1 var(--sans); }
 .countdown { margin-top: 22px; gap: 16px; }
 .countdown b { font-size: 32px; line-height: 1; }
 .countdown span { font-size: 8px; }
+.countdown>i { width: 4px; height: 4px; border-radius: 50%; transform: none; background: #c8b277; }
 .scroll-cue { bottom: 22px; gap: 6px; }
 @media(max-width:760px) {
   .hero-content { width: 100%; padding: 12px 12px 60px; }
   .hero-ornament { margin: 12px 0; }
-  .hero h1 { font-size: clamp(4.1rem,15vw,5.9rem); line-height: .94; }
+  .hero h1 { font-size: clamp(3.75rem,14vw,5.3rem); line-height: .94; }
   .hero-invitation { max-width: 290px; margin-top: 10px; font-size: 14px; }
   .hero-invitation + .hero-date { margin: 15px 0 17px; font-size: 7px; letter-spacing: .13em; }
-  .hero-family b { font-size: clamp(11px,3.8vw,14px); line-height: 1.45; }
+  .hero-family-line { gap: 5px; }
+  .hero-family-line span { font-size: clamp(7px,2.25vw,8.5px); }
   .countdown { margin-top: 18px; gap: clamp(8px,3vw,13px); }
   .countdown b { font-size: 27px; }
   .countdown span { font-size: 7px; }

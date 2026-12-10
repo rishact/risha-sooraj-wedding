@@ -44,7 +44,7 @@ function updateCountdown() {
   const hours = Math.floor(ms / 3600000); ms %= 3600000;
   const minutes = Math.floor(ms / 60000); ms %= 60000;
   const seconds = Math.floor(ms / 1000);
-  document.getElementById("days").textContent = String(days).padStart(3, "0");
+  document.getElementById("days").textContent = pad(days);
   document.getElementById("hours").textContent = pad(hours);
   document.getElementById("minutes").textContent = pad(minutes);
   document.getElementById("seconds").textContent = pad(seconds);
