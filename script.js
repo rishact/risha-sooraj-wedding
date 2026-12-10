@@ -19,7 +19,7 @@ document.title = `${wedding.bride} & ${wedding.groom} — Wedding Invitation`;
 document.querySelector("meta[name='description']").content = `Join us for ${wedding.bride} and ${wedding.groom}'s wedding on ${formattedDate} at ${wedding.venue}, Thalassery.`;
 document.getElementById("hero-bride").textContent = wedding.bride;
 document.getElementById("hero-groom").textContent = wedding.groom;
-document.getElementById("hero-date").innerHTML = `${formattedDate.toUpperCase().replace(",", "")} <i>·</i> THALASSERY`;
+document.getElementById("hero-date").innerHTML = `${formattedDate.toUpperCase().replace(",", " ·")} <i>·</i> THALASSERY`;
 document.getElementById("event-date").textContent = formattedDate;
 document.getElementById("bride-brother").textContent = wedding.brideBrother;
 

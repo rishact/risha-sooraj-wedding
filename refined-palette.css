@@ -23,6 +23,8 @@ body { background: var(--ivory); color: #343943; }
 .hero-ornament,.hero h1 em,.hero-family b,.scroll-cue { color: #d7c18d; }
 .hero-ornament i { background: linear-gradient(90deg,transparent,#d7c18d); }
 .hero h1:focus { outline: none; }
+.hero-invitation { margin: 19px 0 0; color: rgba(245,242,234,.84); font: italic 500 clamp(14px,1.35vw,18px)/1.4 var(--serif); letter-spacing: .015em; }
+.hero-invitation + .hero-date { margin-top: 18px; }
 .countdown>i { background: rgba(215,198,158,.34); }
 .section h2,.closing h2,.event-info h3,.event-date,.event-venue,.timeline-date b,.timeline-event h3,.venue-name { color: var(--forest); }
 .section h2 em,.closing h2 em,.event-rule,.closing-mark,.closing-names i { color: #a9894d; }
@@ -90,4 +92,34 @@ body { background: var(--ivory); color: #343943; }
   .family-section .family-copy { margin-bottom: 34px; }
   .family-groups { grid-template-columns: 1fr; gap: 26px; }
   .family-groups .family-card { width: min(100%,480px); justify-self: center; }
+}
+.hero-content { width: min(100%,900px); padding: 20px 24px 82px; margin-top: 0; }
+.hero-ornament { margin: 16px 0 14px; }
+.hero h1 { font-size: clamp(5rem,10vw,8rem); line-height: .94; }
+.hero-invitation { margin-top: 10px; font-size: clamp(14px,1.3vw,17px); }
+.hero-invitation + .hero-date { margin: 18px 0 18px; }
+.hero-family { gap: 5px; }
+.hero-family span { line-height: 1.5; }
+.hero-family b { font-size: 15px; line-height: 1.45; }
+.hero-family b { white-space: nowrap; font-size: clamp(11px,3.8vw,15px); }
+.countdown { margin-top: 22px; gap: 16px; }
+.countdown b { font-size: 32px; line-height: 1; }
+.countdown span { font-size: 8px; }
+.scroll-cue { bottom: 22px; gap: 6px; }
+@media(max-width:760px) {
+  .hero-content { width: 100%; padding: 12px 12px 60px; }
+  .hero-ornament { margin: 12px 0; }
+  .hero h1 { font-size: clamp(4.1rem,15vw,5.9rem); line-height: .94; }
+  .hero-invitation { max-width: 290px; margin-top: 10px; font-size: 14px; }
+  .hero-invitation + .hero-date { margin: 15px 0 17px; font-size: 7px; letter-spacing: .13em; }
+  .hero-family b { font-size: clamp(11px,3.8vw,14px); line-height: 1.45; }
+  .countdown { margin-top: 18px; gap: clamp(8px,3vw,13px); }
+  .countdown b { font-size: 27px; }
+  .countdown span { font-size: 7px; }
+  .scroll-cue { bottom: max(18px,env(safe-area-inset-bottom)); }
+}
+@media(max-width:390px) {
+  .hero h1 { font-size: 3.9rem; }
+  .hero-invitation + .hero-date { font-size: 6px; letter-spacing: .11em; }
+  .countdown { gap: 7px; }
 }
