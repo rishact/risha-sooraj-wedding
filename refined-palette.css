@@ -22,6 +22,7 @@ body { background: var(--ivory); color: #343943; }
 .overline.second-line { color: rgba(228,218,192,.7); }
 .hero-ornament,.hero h1 em,.hero-family b,.scroll-cue { color: #d7c18d; }
 .hero-ornament i { background: linear-gradient(90deg,transparent,#d7c18d); }
+.hero h1:focus { outline: none; }
 .countdown>i { background: rgba(215,198,158,.34); }
 .section h2,.closing h2,.event-info h3,.event-date,.event-venue,.timeline-date b,.timeline-event h3,.venue-name { color: var(--forest); }
 .section h2 em,.closing h2 em,.event-rule,.closing-mark,.closing-names i { color: #a9894d; }
@@ -80,4 +81,13 @@ body { background: var(--ivory); color: #343943; }
 @media(max-width:760px) {
   .family-section { background: #26394f; }
   .closing { background: radial-gradient(ellipse at 50% 45%,#3e5369,#24364b 74%); }
+}
+.family-section { display: block; }
+.family-section .family-copy { max-width: 760px; margin: 0 auto 48px; padding: 0; text-align: center; }
+.family-groups { position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: clamp(22px,4vw,44px); width: min(100%,1040px); margin: 0 auto; }
+.family-groups .family-card { width: 100%; max-width: none; min-width: 0; justify-self: stretch; }
+@media(max-width:760px) {
+  .family-section .family-copy { margin-bottom: 34px; }
+  .family-groups { grid-template-columns: 1fr; gap: 26px; }
+  .family-groups .family-card { width: min(100%,480px); justify-self: center; }
 }

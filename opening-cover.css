@@ -22,7 +22,7 @@ body.invitation-locked { overflow: hidden; }
 .cover-seal span { font: italic 400 clamp(27px,8vw,36px)/1 var(--serif); letter-spacing: .035em; }
 .cover-seal i { padding: 0 2px; color: #d8bc72; font-size: .55em; font-style: normal; }
 .cover-seal:hover { transform: scale(1.025); box-shadow: 0 15px 38px rgba(13,25,40,.26); }
-.cover-seal:focus-visible { outline: 2px solid #fff4da; outline-offset: 10px; }
+.cover-seal:focus-visible { outline: none; border-color: #fff9e9; }
 .gate-hint { margin: 13px 0 0; color: rgba(241,231,209,.76); font: 600 10px/1.5 var(--sans); letter-spacing: .21em; }
 .music-toggle { position: fixed; z-index: 30; right: 18px; bottom: max(18px,env(safe-area-inset-bottom)); width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(216,188,114,.82); border-radius: 50%; background: #26394f; color: #e4d1a4; box-shadow: 0 5px 16px rgba(13,25,40,.2); cursor: pointer; transition: transform .2s,background .2s; }
 .music-toggle[hidden] { display: none; }
