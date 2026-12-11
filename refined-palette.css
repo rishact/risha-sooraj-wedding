@@ -45,16 +45,21 @@ body { background: var(--ivory); color: #343943; }
 .text-link { color: #526a82; border-color: #aeb8bf; }
 .family-section { background: #26394f; color: #f5f2ea; }
 .family-section:before { border-color: rgba(219,205,164,.18); }
+.family-section:before { content: none; display: none; }
 .family-ornament { color: rgba(221,204,157,.07); }
 .family-copy .eyebrow,.family-label,.family-names small,.family-names .family-join { color: #d4c18d; }
 .family-copy h2,.family-names { color: #f5f2ea; }
 .family-copy h2 em,.family-names>span:not(.family-join) { color: #d4c18d; }
 .family-copy p,.family-card p { color: rgba(245,242,234,.74); }
-.family-card { background: rgba(248,245,234,.035); border-color: rgba(216,201,157,.42); box-shadow: none; }
+.family-card { position: relative; background: transparent; border: 0; outline: 0; box-shadow: none; }
+.family-card::before { content: ""; position: absolute; left: 8px; top: 5px; bottom: 5px; width: 1px; background: linear-gradient(to bottom,transparent 0%,rgba(212,193,141,.58) 12%,rgba(212,193,141,.58) calc(50% - 14px),transparent calc(50% - 14px),transparent calc(50% + 14px),rgba(212,193,141,.58) calc(50% + 14px),rgba(212,193,141,.58) 88%,transparent 100%); }
+.family-card::after { content: ""; position: absolute; z-index: 1; left: 5px; top: 50%; width: 7px; height: 7px; transform: translateY(-50%) rotate(45deg); background: #d4c18d; }
 .family-rule i { background: rgba(211,189,131,.42); }
 .family-brother { color: #d4c18d; }
+.family-card .family-brother { display: grid; justify-items: center; gap: 5px; margin: 18px 0 12px; text-align: center; }
 .relation-label { color: rgba(245,242,234,.62); }
 .family-brother .relation-label { font-family: var(--sans); font-size: 7px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; }
+.family-brother #bride-brother { display: block; max-width: 100%; color: #d4c18d; font: italic 500 18px/1.3 var(--serif); }
 .schedule-section { background: #eeeae2; }
 .timeline { background: rgba(252,250,244,.82); border-color: #d8d1c4; }
 .timeline-date,.timeline-event>span { color: #847b66; }
@@ -93,11 +98,13 @@ body { background: var(--ivory); color: #343943; }
 }
 .family-section { display: block; }
 .family-section .family-copy { max-width: 760px; margin: 0 auto 48px; padding: 0; text-align: center; }
-.family-groups { position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: clamp(22px,4vw,44px); width: min(100%,1040px); margin: 0 auto; }
+.family-groups { position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: clamp(30px,5vw,70px); width: min(100%,1040px); margin: 0 auto; }
+.family-center-diamond { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); color: #d4c18d; font: 8px/1 var(--sans); letter-spacing: .22em; white-space: nowrap; }
 .family-groups .family-card { width: 100%; max-width: none; min-width: 0; justify-self: stretch; }
 @media(max-width:760px) {
   .family-section .family-copy { margin-bottom: 34px; }
-  .family-groups { grid-template-columns: 1fr; gap: 26px; }
+  .family-groups { grid-template-columns: 1fr; gap: 22px; }
+  .family-center-diamond { position: relative; top: auto; left: auto; transform: none; justify-self: center; margin: -12px 0; }
   .family-groups .family-card { width: min(100%,480px); justify-self: center; }
 }
 .hero-content { width: min(100%,900px); padding: 20px 24px 82px; margin-top: 0; }
