@@ -11,6 +11,10 @@
 body { background: var(--ivory); color: #343943; }
 .site-header.scrolled { background: rgba(29,43,59,.97); }
 .main-nav { background: #26394f; border-color: rgba(211,176,107,.35); }
+@media(min-width:761px) {
+  .main-nav { padding: 0; background: transparent; border: 0; gap: clamp(28px,3vw,44px); }
+  .main-nav a { color: rgba(245,242,234,.9); text-shadow: 0 2px 8px rgba(15,25,38,.55); }
+}
 .menu-toggle { border-color: rgba(215,198,158,.45); }
 .brand-mark span { color: #ceb77f; }
 .hero { background-color: #202f42; background-image: linear-gradient(180deg,rgba(20,34,51,.74),rgba(25,40,59,.7) 48%,rgba(20,34,51,.8)),url("hero-wedding.png"); background-position: center,center 48%; background-size: cover; background-repeat: no-repeat; }
@@ -91,7 +95,7 @@ body { background: var(--ivory); color: #343943; }
 .closing>p { color: rgba(243,239,228,.76); }
 .closing h2 { max-width: 900px; margin: 16px auto 18px; font-size: clamp(2.4rem,5.5vw,4.2rem); line-height: 1.08; letter-spacing: -.03em; }
 .closing>p { max-width: 460px; margin: 0 auto; font-size: 12px; line-height: 1.7; }
-.closing-divider { display: block; width: auto; height: auto; margin: 22px auto 24px; color: #d4c18d; font: 8px/1 var(--sans); letter-spacing: .38em; }
+.closing-divider { display: block; width: auto; height: auto; margin: 22px auto 24px; color: #d4c18d; font: 8px/1 var(--sans); letter-spacing: .22em; }
 .closing-divider::after { content: none; }
 .closing-names { margin-top: 24px; font-size: 32px; }
 .closing-date { margin-top: 8px; }
@@ -111,9 +115,15 @@ body { background: var(--ivory); color: #343943; }
   .closing-names { margin-top: 20px; font-size: 29px; }
 }
 .family-section { display: block; }
+.family-section.section { padding-top: 58px; padding-bottom: 74px; }
 .family-section .family-copy { max-width: 760px; margin: 0 auto 48px; padding: 0; text-align: center; }
 .family-groups { position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: clamp(30px,5vw,70px); width: min(100%,1040px); margin: 0 auto; }
+.family-groups .family-card { padding: 24px 22px; }
+.family-names { gap: 6px; margin: 16px 0 12px; }
+.family-card .family-brother { margin: 14px 0 10px; }
+.family-card p { margin-top: 12px; }
 .family-center-diamond { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); color: #d4c18d; font: 8px/1 var(--sans); letter-spacing: .22em; white-space: nowrap; }
+@media(min-width:761px) { .family-center-diamond { display: none; } }
 .family-groups .family-card { width: 100%; max-width: none; min-width: 0; justify-self: stretch; }
 @media(max-width:760px) {
   .family-section .family-copy { margin-bottom: 34px; }
@@ -178,4 +188,11 @@ body { background: var(--ivory); color: #343943; }
   .hero-invitation + .hero-date { font-size: 6.5px; letter-spacing: .08em; }
   .hero-date i { margin: 0 5px; }
   .countdown b { font-size: 31px; }
+}
+@media(max-width:760px) {
+  .family-section { padding-top: 40px; padding-bottom: 58px; }
+  .family-groups .family-card { padding: 22px 18px 26px; }
+  .family-names { gap: 6px; margin: 16px 0 10px; }
+  .family-card .family-brother { gap: 4px; margin: 12px 0 8px; }
+  .family-card p { margin-top: 12px; line-height: 1.65; }
 }
