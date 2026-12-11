@@ -82,10 +82,19 @@ body { background: var(--ivory); color: #343943; }
 .venue-art-caption { color: #7b7975; }
 .venue-art-caption i { color: #ae8d4c; }
 .closing { background: radial-gradient(ellipse at 50% 45%,#3e5369,#24364b 74%); }
+.closing { padding: 88px 24px 78px; }
+.closing,.closing * { font-style: italic; }
 .closing:before { border-color: rgba(219,205,164,.25); }
+.closing:before { content: none; display: none; }
 .closing .eyebrow,.closing-date { color: #d4c79e; }
 .closing h2,.closing-names { color: #f3efe4; }
 .closing>p { color: rgba(243,239,228,.76); }
+.closing h2 { max-width: 900px; margin: 16px auto 18px; font-size: clamp(2.4rem,5.5vw,4.2rem); line-height: 1.08; letter-spacing: -.03em; }
+.closing>p { max-width: 460px; margin: 0 auto; font-size: 12px; line-height: 1.7; }
+.closing-divider { display: block; width: auto; height: auto; margin: 22px auto 24px; color: #d4c18d; font: 8px/1 var(--sans); letter-spacing: .38em; }
+.closing-divider::after { content: none; }
+.closing-names { margin-top: 24px; font-size: 32px; }
+.closing-date { margin-top: 8px; }
 .site-footer { background: #1d2b3b; color: #c7c0b2; }
 .site-footer i { color: #c9b885; }
 .site-footer a { color: #e5ddce; }
@@ -95,6 +104,11 @@ body { background: var(--ivory); color: #343943; }
 @media(max-width:760px) {
   .family-section { background: #26394f; }
   .closing { background: radial-gradient(ellipse at 50% 45%,#3e5369,#24364b 74%); }
+  .closing { padding: 72px 20px 64px; }
+  .closing h2 { max-width: 370px; margin: 14px auto 18px; font-size: clamp(2rem,8vw,2.8rem); line-height: 1.1; }
+  .closing>p { max-width: 340px; font-size: 11px; line-height: 1.65; }
+  .closing-divider { margin: 18px auto 20px; }
+  .closing-names { margin-top: 20px; font-size: 29px; }
 }
 .family-section { display: block; }
 .family-section .family-copy { max-width: 760px; margin: 0 auto 48px; padding: 0; text-align: center; }
